@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!--
+    La sección <head> contiene metadatos sobre el documento HTML.
+    Esta información no se muestra en la página, pero es importante para los navegadores y motores de búsqueda.
+    -->
+
+    <!-- Declaración del tipo de documento, asegurando que el navegador lo interprete como HTML5. -->
+    <meta charset="UTF-8">
+    <!-- Configuración para que la página sea responsiva y se adapte a diferentes dispositivos (móviles, tabletas, etc.). -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- El título de la página, que se muestra en la pestaña del navegador. -->
+    <title>Análisis de la Teoría de la Comunicación</title>
+
+    <!-- Enlace a la fuente de Google Fonts "Poppins" para un diseño moderno y atractivo. -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Enlace a Font Awesome para los iconos de colapsar/expandir. -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+    <!--
+    La etiqueta <style> contiene los estilos CSS que dan formato a los elementos de la página.
+    Estos estilos controlan la apariencia, como colores, fuentes y el diseño de la página.
+    -->
+    <style>
+        /* Estilos aplicados al cuerpo de la página (todo el contenido visible). */
+        body {
+            font-family: 'Poppins', sans-serif; /* Usa la fuente Poppins. */
+            display: flex; /* Utiliza un modelo de caja flexible para el diseño. */
+            flex-direction: column; /* Organiza los elementos en una columna. */
+            align-items: center; /* Centra los elementos horizontalmente. */
+            min-height: 100vh; /* Establece la altura mínima de la página al 100% de la ventana de visualización. */
+            margin: 0; /* Elimina el margen por defecto del cuerpo. */
+            background-color: #f8f9fa; /* Define un color de fondo claro y moderno. */
+            padding: 20px; /* Añade un espacio interno alrededor de todo el contenido. */
+            box-sizing: border-box; /* Incluye el padding y el borde en el cálculo del tamaño total del elemento. */
+            transition: background-color 0.3s, color 0.3s; /* Transición suave para el cambio de tema. */
+        }
+
+        /* Estilos del cuerpo para el modo oscuro. */
+        body.dark-mode {
+            background-color: #212529;
+            color: #e9ecef;
+        }
+
+        /* Estilos aplicados al título principal <h1>. */
+        h1 {
+            color: #fff; /* Color del texto blanco. */
+            text-align: center; /* Alinea el texto al centro. */
+            padding: 2rem; /* Espacio interno grande. */
+            background: linear-gradient(to right, #007bff, #17a2b8); /* Gradiente de azul a cian. */
+            border-radius: 12px; /* Redondea las esquinas del recuadro. */
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1); /* Añade una sombra más pronunciada. */
+            max-width: 800px; /* Establece un ancho máximo para el título. */
+            width: 100%; /* El título ocupará todo el ancho disponible, hasta el máximo. */
+            margin: 20px auto; /* Centra el elemento horizontalmente y le da margen vertical. */
+            font-weight: 700; /* Hace el título más audaz. */
+            font-size: 2.5em; /* Aumenta el tamaño del título. */
+        }
+
+        /* Estilos aplicados al contenedor principal del contenido. */
+        .content-card {
+            background-color: #fff;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            width: 100%;
+            margin: 20px auto;
+            transition: background-color 0.3s;
+        }
+
+        /* Estilos del contenedor para el modo oscuro. */
+        body.dark-mode .content-card {
+            background-color: #343a40;
+        }
+        
+        /* Estilos para la barra de búsqueda */
+        #search-input {
+            width: 100%;
+            padding: 12px 20px;
+            margin: 10px 0 20px 0;
+            border: 1px solid #ccc;
+            border-radius: 25px;
+            box-sizing: border-box;
+            font-size: 1em;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        
+        #search-input:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 8px rgba(0, 123, 255, 0.2);
+            outline: none;
+        }
+        
+        body.dark-mode #search-input {
+            background-color: #495057;
+            color: #e9ecef;
+            border-color: #6c757d;
+        }
+        
+        body.dark-mode #search-input::placeholder {
+            color: #ced4da;
+        }
+
+        /* Estilos para los botones que funcionan como subtítulos (collapsible). */
+        .collapsible-button {
+            background-color: #fff;
+            color: #007bff;
+            cursor: pointer;
+            padding: 18px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 1.5em;
+            font-weight: 600;
+            transition: background-color 0.2s, color 0.2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        /* Estilos para los botones en modo oscuro. */
+        body.dark-mode .collapsible-button {
+            background-color: #343a40;
+            color: #8bbce1;
+        }
+
+        .collapsible-button:hover {
+            background-color: #f1f1f1;
+        }
+
+        body.dark-mode .collapsible-button:hover {
+            background-color: #495057;
+        }
+
+        /* Estilos para el icono del botón. */
+        .collapsible-button .icon {
+            transition: transform 0.2s;
+        }
+
+        /* Rotar el icono cuando el contenido está activo (expandido). */
+        .collapsible-button.active .icon {
+            transform: rotate(90deg);
+        }
+
+        /* Estilos del contenido colapsable. */
+        .collapsible-content {
+            padding: 0 18px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+            background-color: #fff;
+            border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 8px;
+            color: #495057;
+        }
+
+        /* Estilos del contenido colapsable en modo oscuro. */
+        body.dark-mode .collapsible-content {
+            background-color: #343a40;
+            color: #e9ecef;
+        }
+
+        /* Estilos para el contenido cuando está expandido. */
+        .collapsible-content.expanded {
+            max-height: 2000px; /* Un valor grande para que el contenido se expanda completamente. */
+            padding: 18px;
+            overflow: visible; /* Asegura que el contenido sea visible. */
+        }
+        
+        /* Estilos aplicados a los párrafos <p> y a la lista <ul>. */
+        .collapsible-content p, .collapsible-content ul {
+            text-align: justify; /* Alinea el texto de manera justificada. */
+            margin-top: 20px; /* Añade un margen superior. */
+            max-width: 100%; /* Ancho máximo del párrafo o lista. */
+            line-height: 1.6; /* Aumenta el espaciado entre líneas para mejorar la lectura. */
+            font-size: 1.1em; /* Aumenta ligeramente el tamaño de la fuente. */
+        }
+        
+        /* Estilos para el enlace del documento de Canva. */
+        a {
+            color: #adb5bd; /* Un gris claro para el enlace para que sea visible en el fondo oscuro. */
+        }
+        
+        /* Estilos del enlace para el modo oscuro. */
+        body.dark-mode a {
+            color: #8bbce1;
+        }
+
+        /* Estilos para la lista no ordenada. */
+        ul {
+            list-style-type: disc; /* Define el tipo de marcador de la lista (puntos). */
+            padding-left: 40px; /* Añade espacio a la izquierda para los marcadores. */
+            margin-bottom: 20px; /* Añade margen inferior para separar del siguiente contenido. */
+        }
+        
+        /* Estilos para el contenedor del iframe de Canva */
+        .canva-container {
+            width: 100%; /* El contenedor ocupará todo el ancho disponible */
+            max-width: 800px; /* El ancho máximo es de 800px para que se vea bien */
+            margin: 20px auto; /* Centra el elemento horizontalmente y le da margen vertical. */
+        }
+
+        /* Estilos para la imagen */
+        img {
+            max-width: 80%; /* La imagen se ajusta al 80% del ancho del contenedor */
+            height: auto; /* Mantiene la proporción de la imagen */
+            display: block; /* Elimina el espacio extra debajo de la imagen */
+            margin: 20px auto; /* Centra la imagen horizontalmente y le da margen vertical */
+            border-radius: 8px; /* Redondea las esquinas */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Añade una sombra sutil */
+        }
+
+        /* Estilos para el enlace del video */
+        .video-link {
+            display: block; /* Hace que el enlace ocupe todo el ancho disponible */
+            margin: 20px auto; /* Centra el enlace y le da margen vertical */
+            text-align: center; /* Centra el texto del enlace */
+            font-size: 1.1em; /* Aumenta el tamaño del texto */
+            color: #17a2b8; /* Un color más brillante para el enlace, que destaca en el fondo oscuro. */
+            text-decoration: none; /* Elimina el subrayado por defecto. */
+            font-weight: 600; /* Hace el enlace seminegrita. */
+            transition: color 0.3s; /* Añade una transición suave al cambiar de color. */
+        }
+        /* Estilo para el enlace cuando el mouse pasa por encima. */
+        .video-link:hover {
+            color: #0056b3; /* Color más oscuro para el estado hover. */
+            text-decoration: underline; /* Añade un subrayado al pasar el mouse. */
+        }
+
+        /* Estilos para el botón de alternar tema. */
+        .theme-toggle {
+            position: fixed; /* Fija el botón en la ventana de visualización. */
+            top: 20px; /* A 20px de la parte superior. */
+            right: 20px; /* A 20px de la parte derecha. */
+            background-color: #007bff; /* Color de fondo azul. */
+            color: #fff; /* Color de texto blanco. */
+            border: none; /* Sin borde. */
+            padding: 10px 15px; /* Espaciado interno. */
+            border-radius: 20px; /* Botón redondeado. */
+            cursor: pointer; /* Cambia el cursor a una mano para indicar que es clickeable. */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Sombra sutil. */
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.2s; /* Transiciones para efectos de hover. */
+            z-index: 1000; /* Asegura que el botón esté sobre otros elementos. */
+        }
+
+        .theme-toggle:hover {
+            background-color: #0056b3; /* Color más oscuro al pasar el mouse. */
+            transform: translateY(-2px); /* Un ligero efecto de levantamiento. */
+        }
+        
+        /* Estilos para el botón de "Volver al inicio" */
+        #back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            padding: 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none; /* Oculto por defecto */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s, transform 0.2s;
+            z-index: 999;
+        }
+
+        #back-to-top:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        /* Estilos específicos para la campaña de Pepsi */
+        .collapsible-button.pepsi-theme {
+            background-color: #007bff; /* Azul de la marca */
+            color: #fff;
+        }
+
+        body.dark-mode .collapsible-button.pepsi-theme {
+            background-color: #0056b3;
+            color: #fff;
+        }
+        
+        .collapsible-button.pepsi-theme:hover {
+            background-color: #0056b3;
+        }
+        
+        body.dark-mode .collapsible-button.pepsi-theme:hover {
+            background-color: #004085;
+        }
+
+        .collapsible-content.pepsi-theme {
+            background-color: #e6f2ff; /* Un azul muy claro */
+        }
+
+        body.dark-mode .collapsible-content.pepsi-theme {
+            background-color: #1a2a40;
+        }
+
+        /* Estilos específicos para la campaña de Burger King */
+        .collapsible-button.burger-king-theme {
+            background-color: #f77f00; /* Naranja de la marca */
+            color: #fff;
+        }
+
+        body.dark-mode .collapsible-button.burger-king-theme {
+            background-color: #e56a00;
+            color: #fff;
+        }
+
+        .collapsible-button.burger-king-theme:hover {
+            background-color: #e56a00;
+        }
+
+        body.dark-mode .collapsible-button.burger-king-theme:hover {
+            background-color: #d35b00;
+        }
+
+        .collapsible-content.burger-king-theme {
+            background-color: #fff3e6; /* Un naranja muy claro */
+        }
+
+        body.dark-mode .collapsible-content.burger-king-theme {
+            background-color: #4f361a;
+        }
+
+        /* Estilos específicos para la campaña de Aguardiente Antioqueño */
+        .collapsible-button.aguardiente-theme {
+            background-color: #43a047; /* Un verde de la marca */
+            color: #fff;
+        }
+
+        body.dark-mode .collapsible-button.aguardiente-theme {
+            background-color: #388e3c;
+            color: #fff;
+        }
+
+        .collapsible-button.aguardiente-theme:hover {
+            background-color: #388e3c;
+        }
+
+        body.dark-mode .collapsible-button.aguardiente-theme:hover {
+            background-color: #2e7d32;
+        }
+
+        .collapsible-content.aguardiente-theme {
+            background-color: #e8f5e9; /* Un verde muy claro */
+        }
+
+        body.dark-mode .collapsible-content.aguardiente-theme {
+            background-color: #1b5e20;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Botón para alternar el tema, añadido para la interactividad. -->
+    <button class="theme-toggle">Alternar Tema</button>
+
+    <!-- El encabezado principal (título del documento). -->
+    <h1>Análisis de la Teoría de la Comunicación en Campañas Publicitarias con Problemas de Imagen Pública</h1>
+
+    <!-- Contenedor principal para todo el contenido debajo del título, con un diseño de "tarjeta". -->
+    <div class="content-card">
+        
+        <!-- Campo de búsqueda para filtrar las campañas -->
+        <input type="text" id="search-input" placeholder="Buscar campañas..." aria-label="Buscar campañas por palabra clave">
+
+        <!-- Contenido introductorio que no se colapsa. -->
+        <p>
+            El esquema de la Teoría de la Comunicación de David Berlo (1960) es una herramienta que nos permite analizar por qué ciertas campañas publicitarias, a pesar de sus intenciones, pueden generar problemas de imagen pública. Por lo cual aplicamos este modelo a las campañas de Pepsi con Kendall Jenner, Burger King y Aguardiente Antioqueño para entender los fallos en la comunicación.
+        </p>
+
+        <!-- El esquema de Canva incrustado. El iframe permite mostrar un contenido externo (la infografía) en la página. -->
+        <div class="canva-container" style="position: relative; height: 0; padding-top: 50.0000%;
+            padding-bottom: 0; box-shadow: 0 2px 8px 0 rgba(63,69,81,0.16); overflow: hidden;
+            border-radius: 8px; will-change: transform;">
+            <iframe loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0;margin: 0;"
+                src="https://www.canva.com/design/DAGvgQReGhw/3zDlraHCWRegddGMlqbfxA/view?embed" allowfullscreen="allowfullscreen" allow="fullscreen">
+            </iframe>
+        </div>
+        <!-- Un enlace al documento original en Canva, con el nombre del autor. -->
+        <a href="https:&#x2F;&#x2F;www.canva.com&#x2F;design&#x2F;DAGvgQReGhw&#x2F;3zDlraHCWRegddGMlqbfxA&#x2F;view?utm_content=DAGvgQReGhw&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link" target="_blank" rel="noopener">Beige Minimal Flowchart Infographic Graph</a> de Laura Rodríguez
+
+        <p>
+            Inicialmente podemos decir que la teoría de la comunicación es un modelo conocido por sus componentes:
+        </p>
+
+        <ul>
+            <li><strong>Emisor:</strong> Originador del mensaje, puede ser una persona, grupo u organización.</li>
+            <li><strong>Mensaje:</strong> Contenido que se comunica, abarca elementos intencionales como no intencionales y se puede presentar de diversas maneras (palabras, elementos visuales, lenguaje corporal, etc.).</li>
+            <li><strong>Canal o dispositivo de transmisión:</strong> Es el medio por el cual se transmite el mensaje, pueden ser medios tradicionales, plataformas digitales, entre otros.</li>
+            <li><strong>Receptor/ Destinatario:</strong> Es la audiencia a la que se intenta comunicar el mensaje, puede ser una persona, grupo u organización.</li>
+        </ul>
+
+        <p>
+            Dentro de la teoría encontramos unos procesos centrales:
+        </p>
+        
+        <ul>
+            <li><strong>Codificación:</strong> Es el proceso en el cual se hace una traducción del mensaje, para que sea transmitido. Implica la selección de símbolos, lenguaje y estructura apropiados para el entendimiento del público destinatario.</li>
+            <li><strong>Decodificación:</strong> Es el proceso mediante el cual el destinatario interpreta el mensaje codificado. Este es un punto crítico en la comunicación ya que existe el riesgo de que no se entienda el mensaje de la manera esperada y se genere un rechazo.</li>
+            <li><strong>Retroalimentación:</strong> Es la respuesta del receptor al mensaje del emisor, indicando si el mensaje fue recibido y comprendido según lo previsto, de esta manera se completa el bucle de la comunicación. Además es crucial para realizar ajustes y evaluación de la comunicación.</li>
+        </ul>
+
+        <p>Sin embargo, existe un elemento adicional que hay que tener en cuenta: El ruido.</p>
+        <p>Lo podemos definir como aquellas cosas que interfieren con la transmisión y recepción precisa del mensaje y puede ocurrir en cualquier etapa del proceso de comunicación y es un factor importante cuando hay una decodificación errónea.</p>
+        <p>Teniendo claro el esquema de la teoría de la comunicación analizaremos desde esta óptica diferentes campañas publicitarias en las que hubo un fallo en las fases de codificación, decodificación y retroalimentación que afectaron negativamente la imagen pública de las marcas.</p>
+
+        <!-- Contenedor del análisis de la campaña de Pepsi (colapsable). Se le ha añadido la clase 'pepsi-theme'. -->
+        <div class="collapsible-section">
+            <button class="collapsible-button pepsi-theme">
+                Campaña de Pepsi con Kendall Jenner
+                <i class="fas fa-chevron-right icon"></i>
+            </button>
+            <div class="collapsible-content pepsi-theme">
+                <img src="https://imagenes.eltiempo.com/files/image_1200_535/uploads/2017/04/05/58e5410a8bb24.jpeg" alt="Imagen de Kendall Jenner en el anuncio de Pepsi">
+                <p>La campaña “Live for Now - Moments” de Pepsi, lanzada en 2017, fue una extensión de su campaña “Live Now” iniciada en 2012. Pepsi declaró que el propósito del anuncio era proyectar un mensaje de unidad, paz y esperanza, presentándose como una marca que puede cerrar brechas sociales y políticas. Se utilizaron símbolos como la protesta, la unidad de la multitud y gestos de reconciliación.</p>
+                <p>Sin embargo, Pepsi decidió utilizar como figura central a la modelo Kendall Jenner buscando llegar a la población millenial. La narrativa del comercial mostraba a Kendall Jenner dejando una sesión de fotos para unirse a la marcha y resolviendo la situación tensa al entregar una lata Pepsi a un oficial de policía, lo que provoca el aplauso y la celebración por parte de la multitud.</p>
+                <p>El fallo de esta campaña se presenta principalmente en la decodificación del mensaje, ya que el público interpretó el anuncio de manera diferente a lo que esperaba la compañía. Se interpretó como una banalización de movimientos sociales. El gesto de ofrecer una Pepsi fue visto como una simplificación excesiva y un intento de capitalizar el activismo para vender su producto. La decodificación del público fue de indignación, burla e insensibilidad.</p>
+                <p>La reacción hacia el anuncio fue negativa de manera inmediata, con críticas, memes y llamados a boicotear la marca. Por lo que Pepsi se vio obligada a retirar el anuncio y emitir una disculpa pública. El ruido en el proceso fue la crítica social y la historia detrás de las protestas, que contrastó con una representación simplificada e idealizada.</p>
+                <p>El problema de imagen pública de la campaña de Pepsi radicó en la codificación insensible y la decodificación descontextualizada. La marca intentó capitalizar los movimientos sociales vender un producto, banalizando la lucha y el activismo. El público decodificó este mensaje no como un llamado a la unidad, sino como un acto de oportunismo corporativo que minimizaba problemas sociales graves. La campaña falló al no entender que la comunicación de una marca sobre temas sociales requiere respeto, autenticidad y una comprensión profunda del contexto, cualidades que el anuncio no poseía.</p>
+                <a href="https://youtu.be/0lQbUG71wy8?si=gGeW85MWSAIZyqdc" target="_blank" rel="noopener" class="video-link">clic para ver el comercial</a>
+            </div>
+        </div>
+
+        <!-- Contenedor del análisis de la campaña de Burger King (colapsable). Se le ha añadido la clase 'burger-king-theme'. -->
+        <div class="collapsible-section">
+            <button class="collapsible-button burger-king-theme">
+                Campaña Burger King (las mujeres pertenecen a la cocina)
+                <i class="fas fa-chevron-right icon"></i>
+            </button>
+            <div class="collapsible-content burger-king-theme">
+                <img src="https://www.infobae.com/resizer/v2/UWIVTKMQVJANFGQAS6LPXCHMZA.jpg?auth=f54bab814b3466fce74b3228b26bbb3edc23285761be89fce9312079e2d93aaa&smart=true&width=992&height=906&quality=85" alt="Anuncio de Burger King que decía: Las mujeres pertenecen a la cocina">
+                <p>Esta campaña la realizo Burger King UK, su estrategia era utilizar un gancho controvertido (“Las mujeres pertenecen a la cocina”) para captar la atención, seguido de un hilo explicando una campaña para promover becas para las mujeres en la industria culinaria que tradicionalmente ha sido dominada por hombres.</p>
+                <p>La intención era codificar un mensaje feminista y de empoderamiento, usando un cliché sexista para luego revelar una causa noble. El objetivo era además generar conversación y dirigir la atención a la falta de representación femenina en la alta cocina.</p>
+                <p>Sin embargo, el problema surgió porque el mensaje inicial se decodificó de manera aislada, sin el contexto posterior. Muchos de los destinatarios solo vieron la primera parte, que reafirmaba un estereotipo de género.  La decodificación fue de misoginia e insensibilidad por parte de la empresa.</p>
+                <p>La retroalimentación fue masiva y negativa desde los primeros momentos. El mensaje se viralizó antes de que la aclaración fuese vista por todos, y el tuit inicial fue replicado ampliamente, ocultando el mensaje posterior de empoderamiento. Burger King tuvo que eliminar el tuit inicial y disculparse, reconociendo que su gancho fue un error de juicio.</p>
+                <p>Burger King experimentó un problema de imagen pública debido a un fallo en la secuencia de su mensaje y el uso de un gancho inapropiado. La estrategia de usar una afirmación sexista como punto de partida, incluso con la intención de subvertirla, demostró una falta de comprensión del funcionamiento de redes sociales, donde el mensaje inicial se viralizó y juzgó de forma aislada. La codificación inicial del mensaje fue tan ofensiva que impidió que muchos de los destinatarios llegaran a la decodificación completa del mensaje de empoderamiento. La campaña demostró el peligro de usar la controversia como una herramienta de comunicación sin considerar el riesgo de ser malinterpretado.</p>
+            </div>
+        </div>
+
+        <!-- Contenedor del análisis de la campaña de Aguardiente Antioqueño (colapsable). Se le ha añadido la clase 'aguardiente-theme'. -->
+        <div class="collapsible-section">
+            <button class="collapsible-button aguardiente-theme">
+                Campaña de Aguardiente Antioqueño (Día de la mujer)
+                <i class="fas fa-chevron-right icon"></i>
+            </button>
+            <div class="collapsible-content aguardiente-theme">
+                <img src="https://pbs.twimg.com/media/GlJmPK8XwAAk0ub?format=jpg&name=large" alt="Imagen de la campaña de Aguardiente Antioqueño" onerror="this.onerror=null; this.src='https://placehold.co/600x400/D3D3D3/000000?text=Imagen+de+Aguardiente+Antioqueño';">
+                <p>Para conmemorar el día internacional de la mujer, la fábrica de Licores de Antioquia, por medio de la marca Aguardiente Antioqueño, lanzó una edición especial de su botella. Esta colaboración la realizó con la gobernación de Antioquia.</p>
+                <p>Los elementos utilizados en la codificación incluyeron el diseño de la botella de color morado, asociado con el movimiento feminista y el día internacional de la mujer, además incluía frases alusivas a la fecha y destacaba la línea 123 para denunciar casos de violencia, la empresa dijo que con esta campaña buscaba reafirmar su compromiso con la igualdad y el respeto.</p>
+                <p>La decodificación del público fue que la marca estaba descontextualizando el día de la mujer, en lugar de ser una fecha que resaltara la lucha por la igualdad de derechos; el mensaje se percibió como una felicitación superficial, ignorando el contexto de protesta, reivindicación y la historia de género asociada a la fecha. La decodificación fue de oportunismo y falta de comprensión de la fecha. Causando indignación, rechazo y acusada de purplewashing, el público decía que a menudo el alcohol servía como justificación para los agresores y excusa para culpar a las victimas en casos de violencia intrafamiliar y de género.</p>
+                <p>El problema de imagen pública de Aguardiente Antioqueño surgió de una codificación superficial y una decodificación que reflejó una mayor conciencia social. La marca cometió el error de tratar el Día Internacional de la Mujer como un simple día festivo, similar a otros días conmemorativos, ignorando su verdadero significado histórico de lucha, protesta y reivindicación. El público, cada vez más consciente del significado del 8 de marzo, decodificó el mensaje de la marca como oportunista e irrespetuoso, percibiendo una falta de empatía y comprensión de las causas feministas. La campaña falló al no adaptar su mensaje al contexto social y cultural real del evento que estaba intentando conmemorar, demostrando una desconexión entre la marca y los valores de su audiencia.</p>
+            </div>
+        </div>
+
+        <!-- Contenido de la conclusión que no se colapsa. -->
+        <h2>Conclusión</h2>
+        <p>El análisis de las campañas de Pepsi, Burger King y Aguardiente Antioqueño revelan una conclusión general: el fracaso de la comunicación pública y los problemas de imagen no se deben a una falta de intención de los emisores, sino a una desconexión entre la codificación del mensaje y la decodificación del receptor.</p>
+        <p>En cada uno de estos casos, las marcas subestimaron factores como el contexto social, cultural y político en el que operaban. Sus mensajes fueron codificados con una falta de sensibilidad que impidió una decodificación exitosa. La ambigüedad, el uso de estereotipos o la banalización de temas serios generaron ruido, principalmente en las redes sociales, que generó una percepción negativa. La retroalimentación inmediata, sirvió como un claro indicador de que las marcas habían perdido el control sobre su narrativa.</p>
+        <p>En definitiva, estos ejemplos demuestran que para una comunicación efectiva y para mantener una imagen pública positiva, las marcas deben ir más allá de sus intenciones. Deben analizar su codificación a la luz del contexto social y cultural de su audiencia, anticipar las posibles decodificaciones y estar preparadas para gestionar la retroalimentación en un entorno donde cualquier malentendido puede tener consecuencias para su imagen y reputación.</p>
+
+    </div>
+    
+    <!-- Botón para volver al inicio -->
+    <button id="back-to-top" aria-label="Volver al inicio">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Obtiene el botón de alternar tema y el cuerpo del documento.
+        const themeToggle = document.querySelector('.theme-toggle');
+        const body = document.body;
+
+        // Añade un "event listener" para detectar cuando se hace clic en el botón de tema.
+        themeToggle.addEventListener('click', () => {
+            // Alterna la clase 'dark-mode' en el cuerpo del documento.
+            body.classList.toggle('dark-mode');
+        });
+
+        // Lógica para los botones colapsables.
+        // Obtiene todos los botones con la clase 'collapsible-button'.
+        const collapsibleButtons = document.querySelectorAll('.collapsible-button');
+
+        // Itera sobre cada botón para añadir la funcionalidad.
+        collapsibleButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Alterna la clase 'active' en el botón para cambiar el estilo del icono.
+                button.classList.toggle('active');
+
+                // Obtiene el elemento de contenido que sigue al botón.
+                const content = button.nextElementSibling;
+                
+                // Alterna la clase 'expanded' para mostrar u ocultar el contenido.
+                content.classList.toggle('expanded');
+            });
+        });
+        
+        // Lógica para la barra de búsqueda.
+        const searchInput = document.getElementById('search-input');
+        const collapsibleSections = document.querySelectorAll('.collapsible-section');
+
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            
+            collapsibleSections.forEach(section => {
+                const buttonText = section.querySelector('.collapsible-button').textContent.toLowerCase();
+                const contentText = section.querySelector('.collapsible-content').textContent.toLowerCase();
+                
+                // Si el término de búsqueda está en el texto del botón o en el contenido, mostrar la sección.
+                if (buttonText.includes(searchTerm) || contentText.includes(searchTerm)) {
+                    section.style.display = 'block';
+                } else {
+                    section.style.display = 'none';
+                }
+            });
+        });
+
+        // Lógica para el botón "Volver al inicio".
+        const backToTopButton = document.getElementById('back-to-top');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) { // Mostrar el botón después de 300px de desplazamiento
+                backToTopButton.style.display = 'block';
+            } else {
+                backToTopButton.style.display = 'none';
+            }
+        });
+
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth' // Desplazamiento suave
+            });
+        });
+    </script>
+</body>
+</html>
